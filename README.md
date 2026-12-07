@@ -11,7 +11,6 @@
 | ~1,5 года | Услуги для животных (груминг, выгул) |
 | 2 года | Полный функционал; выход на Центральную Россию |
 
-
 # Технические требования
 
 **Платформа:** веб-сайт
@@ -34,4 +33,69 @@
 
 **Рекомендательная система:** фиксируются действия покупателя (покупки, лайки) и на их основе формируются рекомендации
 
-# Диаграмма
+# UML
+```UML
+@startuml
+
+left to right direction
+
+actor "Покупатель" as fc
+rectangle " " {
+  together {
+  actor "Ветклиники" as vet
+  actor "Курьерские службы" as courier
+  actor "1С" as oc
+  actor "Банк" as bank
+  }
+}
+
+rectangle "Зоология" {
+  together {
+  usecase "Поиск товаров" as UC0
+  usecase "Просмотр каталога товаров" as UC1
+  usecase "Добавление в избранное" as UC4
+  usecase "Рекомендации товаров" as UC9
+  usecase "Оформление заказа" as UC10
+  }
+
+  usecase "Донат в приюты" as UC2
+  usecase "Оплата онлайн" as UC3
+  usecase "Получение товара" as UC5
+  usecase "Самовывоз" as UC5.1
+  usecase "Доставка" as UC5.2
+  usecase "Запись в ветклинику" as UC6
+  usecase "Услуги для животных" as UC7
+  usecase "Покупка животных" as UC8
+
+}
+
+fc --> UC0
+fc --> UC1
+fc --> UC2
+fc --> UC4
+fc --> UC5
+fc --> UC6
+fc --> UC7
+fc --> UC8
+fc --> UC10
+
+UC0 --> UC1 
+UC10 --> UC4
+UC5 --> UC5.1
+UC5 --> UC5.2
+UC10 --> UC3
+UC6 --> UC3
+UC7 --> UC3
+UC8 --> UC3
+UC0 --> UC9
+UC4 --> UC9
+UC9 --> UC1
+UC5 <- UC10
+
+UC6 --> vet
+UC1 --> oc
+UC3 --> bank
+UC5.2 --> courier
+
+@enduml 
+```
