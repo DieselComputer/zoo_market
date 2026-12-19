@@ -153,8 +153,7 @@ Order <- Pay : Передача статуса оплаты: не оплачен
 end
 Client <-- Order: Обновление статуса оплаты
 Покупатель <-- Client: Уведомление о статусе оплаты
-@enduml<img width="1105" height="720" alt="fLJBRjD05DtFLrnbJHRTHWXLoWU0n1SCZHUHGgXYi-YkYGj52XAYGe8D3OKVSACESHyP_yAzVyIPcHW_v4P2B2p5u_CuvruxXt6YPydRrnEbZv8tC-8LMxwJb0lEPC66x-MZEWPaV3G-rjE4Udo1qskPSyQtikYHZcau6KVJf0MxOYEdlEPSviGReEzmRQ2-zfpdir4qsqS" src="https://github.com/user-attachments/assets/7e08246d-3cd7-4970-9c27-02009f1782e2" />
-
+@enduml
 ```
 
 # OpenApi
