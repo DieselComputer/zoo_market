@@ -34,7 +34,8 @@
 **Рекомендательная система:** фиксируются действия покупателя (покупки, лайки) и на их основе формируются рекомендации
 
 # UML
-<img width="1417" height="731" alt="image" src="https://github.com/user-attachments/assets/a12b9981-4852-4638-ad71-6ab226d924de" />
+
+<img width="1179" height="858" alt="TLJRRjD047tVhrZrFQYv9n92bVW6Fi2uJXernCXnU46Lt8JBGo8g458b7e323wIcQKmIDxym-qUS7UtYDIsosZsZEMSkCviz6iTU54zU38KO1hrOng6C1lsJM1uFei2F1-582C-FmqWUq3UweusQqPwMQaehsgh5WVJ6ikSBpVL6_M4W3_2z5XA1-a5y4aHis0YVQ0NbXhQKKKuPKCOHN" src="https://github.com/user-attachments/assets/3024d02b-27dc-4e38-ab83-d18709c4af32" />
 
 ```UML
 @startuml
@@ -52,23 +53,27 @@ rectangle " " {
 }
 
 rectangle "Зоология" {
-  together {
+
+  package "Товары" {
   usecase "Поиск товаров" as UC0
   usecase "Просмотр каталога товаров" as UC1
   usecase "Добавление в избранное" as UC4
   usecase "Рекомендации товаров" as UC9
   usecase "Оформление заказа" as UC10
-  }
-
-  usecase "Донат в приюты" as UC2
-  usecase "Оплата онлайн" as UC3
   usecase "Получение товара" as UC5
   usecase "Самовывоз" as UC5.1
   usecase "Доставка" as UC5.2
+
+  }
+  package "Услуги" {
+  usecase "Донат в приюты" as UC2
   usecase "Запись в ветклинику" as UC6
   usecase "Услуги для животных" as UC7
   usecase "Покупка животных" as UC8
-
+}
+  
+  usecase "Оплата онлайн" as UC3
+  
 }
 
 fc --> UC0
@@ -82,7 +87,7 @@ fc --> UC8
 fc --> UC10
 
 UC0 --> UC1 
-UC10 --> UC4
+UC10 --> UC9
 UC5 --> UC5.1
 UC5 --> UC5.2
 UC10 --> UC3
