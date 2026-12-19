@@ -33,6 +33,12 @@
 
 **Рекомендательная система:** фиксируются действия покупателя (покупки, лайки) и на их основе формируются рекомендации
 
+# User Story
+
+| Я как... | Хочу... |чтобы... | Решение US в проекте |
+|------|------|-----------|------|
+| Занятой владелец кота | Повторить заказ в два клика | Не тратить время на повторный поиск каждый месяц | В разделе «Мои заказы» напротив завершенных покупок есть кнопка «Повторить заказ» |
+
 # UML
 
 <img width="1179" height="858" alt="TLJRRjD047tVhrZrFQYv9n92bVW6Fi2uJXernCXnU46Lt8JBGo8g458b7e323wIcQKmIDxym-qUS7UtYDIsosZsZEMSkCviz6iTU54zU38KO1hrOng6C1lsJM1uFei2F1-582C-FmqWUq3UweusQqPwMQaehsgh5WVJ6ikSBpVL6_M4W3_2z5XA1-a5y4aHis0YVQ0NbXhQKKKuPKCOHN" src="https://github.com/user-attachments/assets/3024d02b-27dc-4e38-ab83-d18709c4af32" />
