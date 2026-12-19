@@ -117,6 +117,46 @@ UC5.2 --> courier
 
 @enduml 
 ```
+## Создание заказа
+
+<img width="1105" height="720" alt="fLJBRjD05DtFLrnbJHRTHWXLoWU0n1SCZHUHGgXYi-YkYGj52XAYGe8D3OKVSACESHyP_yAzVyIPcHW_v4P2B2p5u_CuvruxXt6YPydRrnEbZv8tC-8LMxwJb0lEPC66x-MZEWPaV3G-rjE4Udo1qskPSyQtikYHZcau6KVJf0MxOYEdlEPSviGReEzmRQ2-zfpdir4qsqS" src="https://github.com/user-attachments/assets/11910d42-8691-4465-b005-44a5a6c7cbcd" />
+
+
+```UML
+@startuml
+actor Покупатель
+participant "Вебсайт" as Client
+participant "Сервис заказов" as Order
+participant "Сервис платежей" as Pay
+database "1C" as 1C
+participant "Платёжная система" as Sys
+
+Покупатель -> Client: Оформление заказа
+Client -> Order: Создание заказа
+Order -> 1C: Резерв товара
+Client <-- Order: Заказ создан
+
+Client -> Pay: Инициализация платежа
+Pay -> Sys: Транзакция
+Pay <-- Sys: Данные транзакции
+Client <-- Pay : Направление на оплату
+
+Покупатель -> Sys: Ввод карты, оплата
+alt Оплата прошла
+ Pay <- Sys: Транзакция: успех
+ Order <- Pay : Передача статуса оплаты: оплачен
+ Order -> 1C: Запись факта оплаты
+else Оплата не прошла
+ Pay <- Sys: Транзакция: неудача
+Order <- Pay : Передача статуса оплаты: не оплачен
+
+end
+Client <-- Order: Обновление статуса оплаты
+Покупатель <-- Client: Уведомление о статусе оплаты
+@enduml<img width="1105" height="720" alt="fLJBRjD05DtFLrnbJHRTHWXLoWU0n1SCZHUHGgXYi-YkYGj52XAYGe8D3OKVSACESHyP_yAzVyIPcHW_v4P2B2p5u_CuvruxXt6YPydRrnEbZv8tC-8LMxwJb0lEPC66x-MZEWPaV3G-rjE4Udo1qskPSyQtikYHZcau6KVJf0MxOYEdlEPSviGReEzmRQ2-zfpdir4qsqS" src="https://github.com/user-attachments/assets/7e08246d-3cd7-4970-9c27-02009f1782e2" />
+
+```
+
 # OpenApi
 ```YAML
 {
