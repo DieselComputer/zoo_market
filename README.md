@@ -155,6 +155,59 @@ Client <-- Order: Обновление статуса оплаты
 Покупатель <-- Client: Уведомление о статусе оплаты
 @enduml
 ```
+
+# ERD
+
+<img width="1005" height="695" alt="image" src="https://github.com/user-attachments/assets/e08996b1-3c14-403d-adec-551bf0f3a818" />
+
+
+```DBML
+Table favs {
+  user_id integer [not null]
+  product_id integer [not null]
+}
+
+Table users {
+  id integer [primary key]
+  username varchar [not null]
+  phone varchar [not null]
+  date_of_birth date [not null]
+  email varchar
+  created_at timestamp
+}
+
+Table orders {
+  id integer [primary key]
+  user_id integer [not null]
+  status varchar
+  created_at timestamp
+}
+Table products {
+  id integer [primary key]
+  title varchar
+  cost integer
+  discount integer
+
+}
+Table products_list {
+  id integer [primary key]
+  order_id integer [not null]
+  product_id integer [not null]
+  quantity integer [not null]
+}
+
+
+Ref user_posts: orders.user_id ?> users.id // many-to-one
+
+Ref: users.id <? favs.user_id
+
+Ref: products.id <? favs.product_id
+
+Ref: products_list.product_id ?> products.id
+Ref: products_list.order_id ?> orders.id
+
+```
+
 # C4
 
 <img width="1417" height="587" alt="c4" src="https://github.com/user-attachments/assets/5c12f538-4ed7-4a3d-9284-8ed3d3e123a6" />
