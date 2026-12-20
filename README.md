@@ -155,6 +155,83 @@ Client <-- Order: Обновление статуса оплаты
 Покупатель <-- Client: Уведомление о статусе оплаты
 @enduml
 ```
+# C4
+
+<img width="1417" height="587" alt="c4" src="https://github.com/user-attachments/assets/5c12f538-4ed7-4a3d-9284-8ed3d3e123a6" />
+
+```C4
+specification {
+  element actor {
+    style {
+      shape person
+      color secondary
+    }
+  }
+  element externalSystem {
+    style {
+      color muted
+    }
+  }
+  element system
+  element container
+  element component
+}
+
+model {
+  user = actor 'Пользователь' {
+    description 'Ищет товары, покупает, донатит, записывает питомца к ветеринару'
+  }
+  breeder = actor 'Заводчик' {
+    description 'Размещает кошек и собак на продажу'
+  }
+  staff = actor 'Сотрудник' {
+    description 'Оформляет, выдаёт заказы'
+  }
+  admin = actor 'Администратор' {
+    description 'Управляет каталогом, заказами, услугами и пользователями'
+  }
+
+  softwareSystem = system 'Вебсайт Зоологии' {
+    description 'Интернет-магазин. Каталог, запись к ветеринарам, связь с заводчиками'
+  }
+  bank = externalSystem 'Банк' {
+    description 'Онлайн оплата'
+  }
+
+  courier = externalSystem 'Курьерская служба' {
+    description 'Доставка заказов'
+  }
+
+  fund = externalSystem 'Фонд' {
+    description 'Пожертвования'
+  }
+
+  vet = externalSystem 'Ветклиники' {
+    description 'Запись на приём в ветклиники'
+  }
+
+  oc = externalSystem '1С' {
+    description 'Учёт'
+  }
+
+  user -> softwareSystem 'Использует'
+  breeder -> softwareSystem 'Размещает объявления'
+  staff -> softwareSystem 'Обрабатывает'
+  admin -> softwareSystem 'Управляет'
+  softwareSystem -> bank 'Выполняет транзакции'
+  softwareSystem -> oc 'Сохраняет данные'
+  softwareSystem -> vet 'Обрабатывает записи в клиники'
+  softwareSystem -> courier 'Передаёт заказы для доставки'
+  softwareSystem -> fund 'Передаёт пожертвования'
+}
+
+views {
+  view index {
+    title 'Зоология'
+    include *
+  }
+}
+```
 
 # OpenApi
 ```YAML
