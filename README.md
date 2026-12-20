@@ -161,6 +161,10 @@ Client <-- Order: Обновление статуса оплаты
 <img width="1005" height="695" alt="image" src="https://github.com/user-attachments/assets/e08996b1-3c14-403d-adec-551bf0f3a818" />
 
 
+# BPMN
+
+<img width="1455" height="849" alt="bpmn" src="https://github.com/user-attachments/assets/e81a74b7-2e99-4dcd-a8c3-afd5fb5c258f" />
+
 ```DBML
 Table favs {
   user_id integer [not null]
